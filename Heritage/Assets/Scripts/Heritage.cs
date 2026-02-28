@@ -6,6 +6,8 @@ public class Heritage
 {
 
     private List<Antique> antique;
+
+    private Antique available;
     
     public Heritage (List<Antique> antiques)
     {
@@ -14,9 +16,15 @@ public class Heritage
 
     public string BuyItem(int index, Budget budget)
     {
-        if (index < 0 || index >= this.antique.Count) return "Invalid Index";
+        //if (index < 0 || index >= this.antique.Count) return "Invalid Index";
 
         Antique product = antique[index];
+
+        budget.PuttingMoney(product.GetPrice());
+
+        product.NoMore();
+
+        //Debug.Log("Remaining money: $" + budget.GetBalance());
 
         if (!product.Availability())
         {
@@ -28,10 +36,7 @@ public class Heritage
             return "Not enough money.";
         }
 
-        product.NoMore();
-        budget.PuttingMoney(product.GetPrice());
-
-        return product.GetName() + " bought for " + product.GetPrice() + ". Remaining money: " + budget.GetBalance();
+        return "Remaining money: $" + budget.GetBalance();
     }
 
 }

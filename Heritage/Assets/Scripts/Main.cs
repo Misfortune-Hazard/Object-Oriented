@@ -12,9 +12,9 @@ public class Main : MonoBehaviour
 
     private void Start()
     {
-        Antique ring = new Antique("Gold Ring", 4, 1500f);
+        Antique ring = new Antique("Gold Ring", 7, 1500f);
         Antique collar = new Antique("Pearl Collar", 19, 800f);
-        Antique dress = new Antique("Royalty Dress", 1, 65000f);
+        Antique dress = new Antique("Royalty Dress", 3, 47500f);
 
         List<Antique> antiques = new List<Antique> { ring, collar, dress };
 
@@ -22,21 +22,23 @@ public class Main : MonoBehaviour
 
         userBudget = new Budget(money);
 
+        Debug.Log("Press 1, 2 or 3 to purchase.");
+
     }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha0))
-        {
-            Debug.Log(pawnShop.BuyItem(0, userBudget));
-        }
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             Debug.Log(pawnShop.BuyItem(0, userBudget));
         }
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            Debug.Log(pawnShop.BuyItem(0, userBudget));
+            Debug.Log(pawnShop.BuyItem(1, userBudget));
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            Debug.Log(pawnShop.BuyItem(2, userBudget));
         }
     }
 

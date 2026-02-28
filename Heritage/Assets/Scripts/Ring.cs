@@ -23,6 +23,7 @@ public class Antique
 
     public int GetAmount()
     {
+        amount = amount - 1;
         return amount;
     }
 
@@ -33,13 +34,15 @@ public class Antique
 
     public bool Availability()
 
-    { return amount > 0; }
+    {
+        return amount > 0;
+    }
 
     public void NoMore()
     {
         if(Availability())
         {
-            Debug.Log(items + " sold." + amount + " left.");
+            Debug.Log(items + " sold. " + GetAmount() + " left.");
         }
         else
         {

@@ -47,8 +47,11 @@ public class Budget
             Debug.Log("Purchase successful. Current Budget: " + this.actualbalance);
             return true;
         }
-        Debug.Log("Purchase failed.");
-        return false;
+        else
+        {
+            Debug.Log("Purchase failed.");
+            return false;
+        }
     }
 
 }
